@@ -73,7 +73,7 @@ void UdsfServer::run() {
                 }
             } else {
                 std::string if_match = req.get_header_value("If-Match");
-                if (if_match == "*") {
+                if (!if_match.empty()) {
                     res.status = 412;
                     res.set_content(
                         "{\"error\": \"Record does not exist\"}",
@@ -170,7 +170,7 @@ void UdsfServer::run() {
                 res.status = 204;
             } else {
                 std::string if_match = req.get_header_value("If-Match");
-                if (if_match == "*") {
+                if (!if_match.empty()) {
                     res.status = 412;
                     res.set_content(
                         "{\"error\": \"Record does not exist\"}",
